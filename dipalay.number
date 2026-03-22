@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>नंबर डिस्प्ले</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 600px;
+        }
+        .input-section {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 18px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .display {
+            background-color: #00cc00; /* ग्रीन बैकग्राउंड */
+            color: black;
+            font-family: 'Digital-7', monospace; /* डिजिटल जैसा फॉण्ट, फॉल बैक monospace */
+            font-size: 48px;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px #004d00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            user-select: none;
+            letter-spacing: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="input-section">
+            <label for="numberInput">नंबर डालें:</label>
+            <input type="text" id="numberInput" placeholder="यहां नंबर लिखें" />
+        </div>
+        <div class="display" id="displayNumber">
+            000228
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('numberInput');
+        const display = document.getElementById('displayNumber');
+
+        input.addEventListener('input', () => {
+            let val = input.value;
+            // केवल नंबर और डॉट को अनुमति दें (अगर डेसिमल होगा)
+            if(!/^[0-9]*\.?[0-9]*$/.test(val)){
+                val = val.slice(0, -1); // गलत अक्षर हटाएं
+                input.value = val;
+            }
+            // अगर खाली है तो डिफॉल्ट नंबर दिखाएं
+            if(val === ''){
+                display.textContent = '000228';
+            } else {
+                // नंबर 6 डिजिट तक पैड करें बाएं से 0 लगाकर
+                let parts = val.split('.');
+                let intPart = parts[0].padStart(6, '0');
+                if(parts.length > 1){
+                    display.textContent = intPart + '.' + parts[1];
+                } else {
+                    display.textContent = intPart;
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
